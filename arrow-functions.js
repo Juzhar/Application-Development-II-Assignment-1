@@ -13,8 +13,11 @@
 function greetUser(name) {
     return `Hello, ${name}!`;
 }
+
 // Update greetUserArrow below to implement the function shown above. Delete null and then write your arrow function.
-const greetUserArrow = null;
+const greetUserArrow = (name) => {
+  return `Hello, ${name}!`;
+}
 
 
 
@@ -23,18 +26,18 @@ function calculateArea(length, width) {
     return length * width;
 };
 // Update calculateAreaArrow below to implement the function shown above. Delete null and then write your arrow function.
-const calculateAreaArrow = null;
-
-
+const calculateAreaArrow = (length, width) => {
+  return length * width;
+}
 
 // Exercise 3: Convert this function with no parameters to an arrow function
 function getCurrentTime() {
     return new Date().toLocaleTimeString();
 }
 // Update getCurrentTimeArrow below to implement the function shown above. Delete null and then write your arrow function.
-const getCurrentTimeArrow = null;
-
-
+const getCurrentTimeArrow = () => {
+    return new Date().toLocaleTimeString();
+}
 
 // Exercise 4: Convert this multi-line function to an arrow function
 function validatePassword(password) {
@@ -45,9 +48,13 @@ function validatePassword(password) {
     }
 }
 // Update validatePasswordArrow below to implement the function shown above. Delete null and then write your arrow function.
-const validatePasswordArrow = null;
-
-
+const validatePasswordArrow = (password) => {
+    if (password.length >= 8) {
+        return "Password is valid";
+    } else {
+        return "Password must be at least 8 characters";
+    }
+}
 
 // Exercise 5: Convert this function to an arrow function
 function processOrder(item, quantity) {
@@ -57,17 +64,21 @@ function processOrder(item, quantity) {
     return `Order total: ${finalAmount.toFixed(2)}`;
 }
 // Update processOrderArrow below to implement the function shown above. Delete null and then write your arrow function.
-const processOrderArrow = null
-
-
-
+const processOrderArrow = (item, quantity) => {
+    const total = item.price * quantity;
+    const tax = total * 0.08;
+    const finalAmount = total + tax;
+    return `Order total: ${finalAmount.toFixed(2)}`;
+}
 // =============================================
 // PART 2: WRITING ARROW FUNCTIONS
 // =============================================
 
 // Exercise 6: Create an arrow function called createFullName that has MULTIPLE parameters
 // createFullName should take a first and last name as arguments and return full name as a single string the format "FIRST LAST"
-
+const createFullName = (firstName, lastName) => {
+    return `${firstName} ${lastName}`;
+}
 
 
 
@@ -76,7 +87,10 @@ const processOrderArrow = null
 // Exercise 7: Create an arrow function called calculateVolume that has MULTIPLE parameters
 // calculateVolume should have three arguments (length, width, and height) and return the volume of a rectangular box (length * width * height)
 
-
+const calculateVolume = (length, width, height) => {
+    const volume = length * width * height;
+    return `Volume: ${volume}`;
+}
 
 
 
@@ -84,7 +98,10 @@ const processOrderArrow = null
 // Exercise 8: Create an arrow function called getFirstElement
 // getFirstElement should take an array as an argument and return the first element in the array
 
-
+const getFirstElement = (array) => {
+    const element = array[0];
+    return `${element}`;
+}
 
 
 
@@ -92,14 +109,20 @@ const processOrderArrow = null
 // makeUppercase should take a string as an argument and return the string in all uppercase (e.g. "hello" becomes "HELLO")
 
 
-
+const makeUppercase = (mystring) => {
+    const mystringUppercase = mystring.toUpperCase();
+    return `${mystringUppercase}`;
+}
 
 
 
 // Exercise 10: Create an arrow function called getSquare
 // getSquare should take a number as an argument and return the square of that number
 
-
+const getSquare = (number) => {
+    const square = number * number;
+    return `Square: ${square}`;
+}
 
 
 
@@ -108,7 +131,13 @@ const processOrderArrow = null
 // checkAge should take an age as an argument and return "Adult" if the age is 18 or larger and "Minor" if the age is under 18
 
 
-
+const checkAge = (age) => {
+    if (age < 18) {
+        return "Minor"
+    } else {
+        return "Adult"
+    }
+}
 
 
 
@@ -116,7 +145,11 @@ const processOrderArrow = null
 // calculateAverage should take three test scores as arguments and return the average of these scores
 
 
-
+const calculateAverage = (num1, num2, num3) => {
+    const sum = num1 + num2 + num3;
+    const average = sum / 3;
+    return `Average: ${average}`;
+}
 
 
 
@@ -129,7 +162,16 @@ evaluateScores should take three test scores, find the highest score, and return
 */
 
 
-
+const evaluateScores = (score1, score2, score3) => {
+    const highestScore = Math.max(score1, score2, score3);
+    if (highestScore >= 90) {
+      return `Excellent work! Top score: ${highestScore}`;
+    } else if (highestScore >= 70) {
+      return `Good job! Top score: ${highestScore}`;
+    } else {
+      return `Keep practicing! Top score: ${highestScore}`;
+    }
+}
 
 
 
@@ -137,7 +179,10 @@ evaluateScores should take three test scores, find the highest score, and return
 // calculateSalePrice should take a product name and price as arguments, add a 20% discount, and return formatted string in the format "Product: [name] - Sale Price: $[price with markup]"
 
 
-
+const calculateSalePrice = (productName, price) => {
+    const salePrice = price * 0.8;
+    return `Product: ${name} - Sale Price: ${salePrice}`;
+}
 
 
 
